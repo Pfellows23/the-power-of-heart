@@ -1044,3 +1044,6 @@ main:has(.about-hero) .split .stack { align-items: center; }
 /* About: tighter space after the circles and between the text sections (2026-11-28) */
 main:has(.about-hero) #what-this-work-does { padding-bottom: 1.75rem; }
 main:has(.about-hero) .section-sand:has(.quote) { padding-bottom: 1.75rem; }
+
+/* Home hero second line: deep navy slate (option B, 2026-11-28) */
+.hero-photo h1 em{color:#2b3a55;text-shadow:0 0 12px rgba(255,255,255,.7)}
