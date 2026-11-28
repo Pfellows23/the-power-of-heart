@@ -357,8 +357,8 @@ services_schema = {"@context": "https://schema.org", "@type": "Service", "name":
 books = f'''<section class="page-hero">
   <div class="wrap stack measure">
     <p class="eyebrow">Projects</p>
-    <h1>The Hearts of Mauna Kea</h1>
-    <p class="lede">This book pairs photographs and sentiments from a special place and time, where the heart-shaped rocks that arrived carried a depth of heartfulness and meaning.</p>
+    <h1>Hearts of Mauna Kea</h1>
+    <p class="lede">Reflections of Love &amp; Gratitude.</p>
   </div>
 </section>
 
@@ -366,8 +366,7 @@ books = f'''<section class="page-hero">
   <div class="wrap split">
     {book_img("book-hearts-of-mauna-kea.webp", "Hearts of Mauna Kea, Reflections of Love and Gratitude: book cover showing a heart-shaped piece of coral held on the beach")}
     <div class="stack">
-      <p class="eyebrow">Book one of The Hearts of… series</p>
-      <h2>About the book</h2>
+      <h2>Book one of The Hearts of… series</h2>
       <p><em>Hearts of Mauna Kea</em> is a visually captivating coffee table book that celebrates the spirit, beauty, and timeless legacy of the Mauna Kea Beach Hotel on the Island of Hawai‘i. Through Pamela Fellows’ original photography and reflective prose, the book captures the profound sense of love and aloha that has defined this extraordinary place for generations.</p>
       <dl class="field-note">
         <dt>Price</dt><dd>$88</dd>
@@ -402,8 +401,7 @@ books = f'''<section class="page-hero">
     <div class="split">
       {book_img("book-hearts-of-hendrys.webp", "Hearts of Hendry's, Listening from the Beach: book cover showing a heart-shaped stone held up against a sunset over the ocean")}
       <div class="stack">
-        <p class="eyebrow">Book two of The Hearts of… series</p>
-        <h3 class="h2-size">About the book</h3>
+        <h3 class="h2-size">Book two of The Hearts of… series</h3>
         <p>The second book in the Hearts of… series turns to Hendry's Beach in Santa Barbara. Tide-worn heart rocks, coastal light and the quiet teachings of this shoreline, gathered over years of experiencing it.</p>
         <dl class="field-note">
           <dt>Price</dt><dd>$88</dd>
