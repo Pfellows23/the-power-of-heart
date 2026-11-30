@@ -645,6 +645,9 @@ FILM_SHELF = [
     ("Barbie", "2023", "B0CC3DWDFT"),
     ("Little Buddha", "1993", "6305428360"),
     ("Arrival", "2016", "B01LTHYE0E"),
+    ("The Cove", "2009", "B01GWCD3L2"),
+    ("Racing Extinction", "2015", "B019EUZ6O6"),
+    ("The Lake House", "2006", "B000HEWHAU"),
     # New suggestions go here, after Joe Versus the Volcano and before The Big Blue (Pamela, 2026-11-30)
     ("The Big Blue", "Le grand bleu, 1988", "B00138Z3MI"),
 ]
