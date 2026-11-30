@@ -640,6 +640,9 @@ FILM_SHELF = [
     ("Cocoon", "1985", "B00020HAV0"),
     ("About Time", "2013", "B00G4P2U94"),
     ("The Time Traveler's Wife", "2009", "B001HN69C2"),
+    ("Doctor Strange", "2016", "B01MDQN6TS"),
+    ("The Matrix", "1999", "B00004VYO6"),
+    ("Barbie", "2023", "B0CC3DWDFT"),
     # New suggestions go here, after Joe Versus the Volcano and before The Big Blue (Pamela, 2026-11-30)
     ("The Big Blue", "Le grand bleu, 1988", "B00138Z3MI"),
 ]
