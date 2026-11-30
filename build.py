@@ -43,7 +43,8 @@ def header(slug):
             subs = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == slug else ""}>{l}</a></li>' for l, h in href)
             return (f'      <li class="has-sub"><details><summary{" class=\"current\"" if cur else ""}>{label}</summary>'
                     f'<ul class="sub">{subs}</ul></details></li>')
-        return f'      <li><a href="{href}"{" aria-current=\"page\"" if href == slug else ""}>{label}</a></li>'
+        on = href == slug or (href == "inspirations.html" and slug.startswith("inspirations-"))
+        return f'      <li><a href="{href}"{" aria-current=\"page\"" if on else ""}>{label}</a></li>'
     items = "\n".join(li(l, h) for l, h in MENU)
     return f'''<header id="site-header">
   <div class="bar">
@@ -585,27 +586,47 @@ ROCKS_AND_REFLECTIONS = f'''<section class="section">
 </section>
 '''
 
+def insp_cats(cur=""):
+    items = [("Films", "inspirations-films.html"), ("Books", "inspirations-books.html"), ("Quotes", "inspirations-quotes.html")]
+    links = '<span aria-hidden="true"></span>'.join(
+        f'<a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{l}</a>' for l, h in items)
+    return f'''    <nav class="insp-cats" aria-label="Inspiration categories">
+      {links}
+    </nav>'''
+
+def insp_hero(title, lede, cur):
+    return f'''<section class="page-hero">
+  <div class="wrap stack measure">
+    <p class="eyebrow"><a href="inspirations.html">Inspirations</a></p>
+    <h1>{title}</h1>
+    <p class="lede">{lede}</p>
+{insp_cats(cur)}
+  </div>
+</section>'''
+
 inspirations = f'''<section class="page-hero">
   <div class="wrap stack measure">
     <p class="eyebrow">Inspirations</p>
     <h1>Inspirations for <em>a soul-aligned life</em></h1>
     <p class="lede">Films, quotes and writing have the capacity to move us, teach us and speak to us in a unique way. Here are some resources that have made a difference for me, and I hope you take what speaks to you.</p>
+{insp_cats()}
   </div>
 </section>
 
 {HENDRY}
+{CTA}'''
+
+insp_films = f'''{insp_hero("Film as <em>a teacher of life</em>", "A great film can show us ourselves in two hours: what we love, what we fear, and what we are capable of. Storytelling is one of the oldest ways the heart has learned, and it is an art worth preserving. These are scenes I return to.", "inspirations-films.html")}
 
 <section class="section" id="film">
   <div class="wrap stack-lg">
-    <div class="stack measure">
-      <p class="eyebrow">Film</p>
-      <h2>Film as <em>a teacher of life</em></h2>
-      <p>A great film can show us ourselves in two hours: what we love, what we fear, and what we are capable of. Storytelling is one of the oldest ways the heart has learned, and it is an art worth preserving. These are scenes I return to.</p>
-    </div>
 {film(*FILMS[0], feature=True)}
 {more_films()}
   </div>
 </section>
+{CTA}'''
+
+insp_books = f'''{insp_hero("Books", "Writing that has made a difference for me.", "inspirations-books.html")}
 
 <section class="section section-sand" id="reading">
   <div class="wrap split reading">
@@ -616,7 +637,6 @@ inspirations = f'''<section class="page-hero">
       </span>
     </a>
     <div class="stack">
-      <p class="eyebrow">Reading</p>
       <h2>The Untethered Soul</h2>
       <p class="play-by">Michael A. Singer</p>
       <p>A clear, practical guide to the oldest question in the wisdom traditions: who is the one who notices your thoughts? Singer shows how to stop being pulled along by the noise of the mind and rest in the quiet awareness beneath it.</p>
@@ -624,6 +644,9 @@ inspirations = f'''<section class="page-hero">
     </div>
   </div>
 </section>
+{CTA}'''
+
+insp_quotes = f'''{insp_hero("Quotes", "Words to carry with you. This page is being gathered now.", "inspirations-quotes.html")}
 
 {'' if True else WISDOM}
 
@@ -717,6 +740,12 @@ pages = [
      "Two acclaimed one-man plays performed by Jim Jarrett, Vincent by Leonard Nimoy and Meisner, coming to Santa Barbara as benefit engagements.", productions, None),
     ("inspirations.html", "Inspirations: Heart Rocks & Wisdom Teachings | The Power of Heart",
      "Heart rocks found in nature, wisdom teachings, and reflections from Mauna Kea and Hendry's Beach in Santa Barbara.", inspirations, None),
+    ("inspirations-films.html", "Films | Inspirations | The Power of Heart",
+     "Films that move us, teach us and speak to us: scenes Pamela returns to.", insp_films, None),
+    ("inspirations-books.html", "Books | Inspirations | The Power of Heart",
+     "Books that have made a difference, including The Untethered Soul by Michael A. Singer.", insp_books, None),
+    ("inspirations-quotes.html", "Quotes | Inspirations | The Power of Heart",
+     "Quotes and words to carry with you, gathered by Pamela.", insp_quotes, None),
     ("contact.html", "Book a Free Discovery Call | The Power of Heart",
      "Book a free 30-minute discovery call for heart-focused coaching, or get in touch with The Power of Heart.", contact, None),
 ]
