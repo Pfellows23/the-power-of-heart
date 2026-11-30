@@ -586,6 +586,55 @@ ROCKS_AND_REFLECTIONS = f'''<section class="section">
 </section>
 '''
 
+
+# Books page shelf (2026-11-30). (title, author/translator, ISBN-10 used for the Amazon link)
+SHELF = [
+    ("A Path with Heart", "Jack Kornfield", "0553372114"),
+    ("The Dhammapada", "trans. Eknath Easwaran", "1586380206"),
+    ("The Bhagavad Gita", "trans. Eknath Easwaran", "1586380192"),
+    ("The Way of Life", "Lao Tzu, trans. Witter Bynner", "0399512985"),
+    ("The Gospel of Sri Ramakrishna", "trans. Swami Nikhilananda", "0911206019"),
+    ("The Ramayana", "R. K. Narayan", "0143039679"),
+    ("The Mahabharata", "R. K. Narayan", "0226568229"),
+    ("The Art of War", "Sun Tzu, trans. Thomas Cleary", "1590302257"),
+    ("A Journey in Ladakh", "Andrew Harvey", "0395366704"),
+    ("The Enlightenment Workbook", "Samvara", "1440401985"),
+    ("Mystic Scuba", "Vanessa Vitri", "145157925X"),
+    ("Snowboarding to Nirvana", "Frederick Lenz", "0312181795"),
+]
+
+def isbn13(i10):
+    core = "978" + i10[:9]
+    t = sum(int(c) * (1 if k % 2 == 0 else 3) for k, c in enumerate(core))
+    return core + str((10 - t % 10) % 10)
+
+def cover_style(i10):
+    return (f"--cover: url('https://covers.openlibrary.org/b/isbn/{isbn13(i10)}-L.jpg?default=false'), "
+            f"url('https://m.media-amazon.com/images/P/{i10}.01.L.jpg')")
+
+def shelf_book(title, by, i10):
+    url = f"https://www.amazon.com/dp/{i10}"
+    return f'''      <li class="shelf-book">
+        <a class="book-cover-link" href="{url}" target="_blank" rel="noopener" aria-label="Get {html.escape(title)} by {html.escape(by)} on Amazon">
+          <span class="book-cover" role="img" aria-label="Cover of {html.escape(title)}">
+            <span class="book-cover-fallback"><em>{title}</em><small>{by}</small></span>
+            <span class="book-cover-img" style="{cover_style(i10)}"></span>
+          </span>
+        </a>
+        <p class="shelf-title">{title}</p>
+        <p class="shelf-by">{by}</p>
+        <a class="shelf-buy" href="{url}" target="_blank" rel="noopener">Get the book</a>
+      </li>'''
+
+SHELF_HTML = f'''<section class="section" id="shelf">
+  <div class="wrap stack-lg">
+    <p class="eyebrow" style="text-align:center">More from my shelf</p>
+    <ul class="shelf">
+{chr(10).join(shelf_book(*b) for b in SHELF)}
+    </ul>
+  </div>
+</section>'''
+
 def insp_cats(cur=""):
     items = [("Films", "inspirations-films.html"), ("Books", "inspirations-books.html"), ("Quotes", "inspirations-quotes.html")]
     links = '<span aria-hidden="true"></span>'.join(
@@ -633,7 +682,7 @@ insp_books = f'''{insp_hero("Books", "Writing that has made a difference for me.
     <a class="book-cover-link" href="https://www.amazon.com/dp/1572245379" target="_blank" rel="noopener" aria-label="Buy The Untethered Soul by Michael A. Singer">
       <span class="book-cover" role="img" aria-label="Cover of The Untethered Soul by Michael A. Singer">
         <span class="book-cover-fallback"><em>The Untethered Soul</em><small>Michael A. Singer</small></span>
-        <span class="book-cover-img" style="--cover: url('https://covers.openlibrary.org/b/isbn/9781572245372-L.jpg')"></span>
+        <span class="book-cover-img" style="{cover_style("1572245379")}"></span>
       </span>
     </a>
     <div class="stack">
@@ -644,6 +693,8 @@ insp_books = f'''{insp_hero("Books", "Writing that has made a difference for me.
     </div>
   </div>
 </section>
+
+{SHELF_HTML}
 {CTA}'''
 
 insp_quotes = f'''{insp_hero("Quotes", "Words to carry with you. This page is being gathered now.", "inspirations-quotes.html")}
