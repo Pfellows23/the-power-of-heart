@@ -602,6 +602,7 @@ SHELF = [
     ("Mystic Scuba", "Vanessa Vitri", "145157925X"),
     ("Snowboarding to Nirvana", "Frederick Lenz", "0312181795"),
     ("Chakra Empowerment for Women", "Lisa Erickson, Women's Energetics", "0738761400"),
+    ("Gift from the Sea", "Anne Morrow Lindbergh", "0679732411"),
 ]
 
 def cover_img(title, i10, cls="shelf-cover"):
@@ -620,7 +621,7 @@ def shelf_book(title, by, i10):
 SHELF_HTML = f'''<section class="section" id="shelf">
   <div class="wrap stack-lg">
     <p class="eyebrow" style="text-align:center">More from my shelf</p>
-    <ul class="shelf">
+    <ul class="shelf shelf-center">
 {chr(10).join(shelf_book(*b) for b in SHELF)}
     </ul>
   </div>
