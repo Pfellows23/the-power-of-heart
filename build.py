@@ -601,26 +601,17 @@ SHELF = [
     ("The Enlightenment Workbook", "Samvara", "1440401985"),
     ("Mystic Scuba", "Vanessa Vitri", "145157925X"),
     ("Snowboarding to Nirvana", "Frederick Lenz", "0312181795"),
+    ("Chakra Empowerment for Women", "Lisa Erickson, Women's Energetics", "0738761400"),
 ]
 
-def isbn13(i10):
-    core = "978" + i10[:9]
-    t = sum(int(c) * (1 if k % 2 == 0 else 3) for k, c in enumerate(core))
-    return core + str((10 - t % 10) % 10)
-
-def cover_style(i10):
-    return (f"--cover: url('https://covers.openlibrary.org/b/isbn/{isbn13(i10)}-L.jpg?default=false'), "
-            f"url('https://m.media-amazon.com/images/P/{i10}.01.L.jpg')")
+def cover_img(title, i10, cls="shelf-cover"):
+    return (f'<img class="{cls}" src="https://m.media-amazon.com/images/P/{i10}.01.L.jpg" '
+            f'alt="Cover of {html.escape(title)}" loading="lazy">')
 
 def shelf_book(title, by, i10):
     url = f"https://www.amazon.com/dp/{i10}"
     return f'''      <li class="shelf-book">
-        <a class="book-cover-link" href="{url}" target="_blank" rel="noopener" aria-label="Get {html.escape(title)} by {html.escape(by)} on Amazon">
-          <span class="book-cover" role="img" aria-label="Cover of {html.escape(title)}">
-            <span class="book-cover-fallback"><em>{title}</em><small>{by}</small></span>
-            <span class="book-cover-img" style="{cover_style(i10)}"></span>
-          </span>
-        </a>
+        <a class="shelf-cover-link" href="{url}" target="_blank" rel="noopener" aria-label="Get {html.escape(title)} on Amazon">{cover_img(title, i10)}</a>
         <p class="shelf-title">{title}</p>
         <p class="shelf-by">{by}</p>
         <a class="shelf-buy" href="{url}" target="_blank" rel="noopener">Get the book</a>
@@ -679,12 +670,7 @@ insp_books = f'''{insp_hero("Books", "Writing that has made a difference for me.
 
 <section class="section section-sand" id="reading">
   <div class="wrap split reading">
-    <a class="book-cover-link" href="https://www.amazon.com/dp/1572245379" target="_blank" rel="noopener" aria-label="Buy The Untethered Soul by Michael A. Singer">
-      <span class="book-cover" role="img" aria-label="Cover of The Untethered Soul by Michael A. Singer">
-        <span class="book-cover-fallback"><em>The Untethered Soul</em><small>Michael A. Singer</small></span>
-        <span class="book-cover-img" style="{cover_style("1572245379")}"></span>
-      </span>
-    </a>
+    <a class="shelf-cover-link feature" href="https://www.amazon.com/dp/1572245379" target="_blank" rel="noopener" aria-label="Get The Untethered Soul on Amazon">{cover_img("The Untethered Soul", "1572245379", "shelf-cover")}</a>
     <div class="stack">
       <h2>The Untethered Soul</h2>
       <p class="play-by">Michael A. Singer</p>

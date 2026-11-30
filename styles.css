@@ -1070,3 +1070,11 @@ html{scroll-behavior:smooth}
 .shelf-buy:hover{color:#2b3a55;border-bottom-color:#be9240}
 @media (max-width:900px){.shelf{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:600px){.shelf{grid-template-columns:repeat(2,1fr)}}
+
+/* Whole book covers, natural shape (2026-11-30) */
+.shelf-cover-link{display:flex;align-items:flex-end;justify-content:center;height:250px;margin-bottom:.6rem;text-decoration:none}
+.shelf-cover{display:block;max-height:250px;max-width:100%;width:auto;height:auto;box-shadow:0 2px 4px rgba(0,0,0,.12),0 20px 36px -16px rgba(30,40,45,.5);transition:transform .3s ease}
+.shelf-cover-link:hover .shelf-cover{transform:translateY(-4px)}
+.shelf-cover-link.feature{justify-self:center;height:auto}
+.shelf-cover-link.feature .shelf-cover{max-height:440px}
+@media (max-width:600px){.shelf-cover-link{height:200px}.shelf-cover{max-height:200px}}
