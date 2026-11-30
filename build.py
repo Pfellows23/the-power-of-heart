@@ -636,10 +636,11 @@ FILM_SHELF = [
     ("Field of Dreams", "1989", "B001YV504U"),
     ("Defending Your Life", "1991", "B0045HCIY0"),
     ("Joe Versus the Volcano", "1990", "B00005Y71F"),
-    ("The Big Blue", "Le grand bleu, 1988", "B00004TWZF"),
     ("Cocoon", "1985", "B00020HAV0"),
     ("About Time", "2013", "B00G4P2U94"),
     ("The Time Traveler's Wife", "2009", "B001HN69C2"),
+    # New suggestions go here, after Joe Versus the Volcano and before The Big Blue (Pamela, 2026-11-30)
+    ("The Big Blue", "Le grand bleu, 1988", "B00138Z3MI"),
 ]
 
 def film_poster(title, by, asin):
