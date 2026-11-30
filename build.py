@@ -368,10 +368,10 @@ books = f'''<section class="page-hero">
     {book_img("book-hearts-of-mauna-kea.webp", "Hearts of Mauna Kea, Reflections of Love and Gratitude: book cover showing a heart-shaped piece of coral held on the beach")}
     <div class="stack">
       <h2>Book one of The Hearts of… series</h2>
-      <p><em>Hearts of Mauna Kea</em> is a visually captivating coffee table book that celebrates the spirit, beauty, and timeless legacy of the Mauna Kea Beach Hotel on the Island of Hawai‘i. Through Pamela Fellows’ original photography and reflective prose, the book captures the profound sense of love and aloha that has defined this extraordinary place for generations.</p>
+      <p><em>Hearts of Mauna Kea</em> is a visually captivating coffee table book that celebrates the spirit, beauty, and timeless legacy of the Mauna Kea Beach Resort on the Island of Hawai‘i. Through Pamela Fellows’ original photography and reflective prose, the book captures the profound sense of love and aloha that has defined this extraordinary place for generations.</p>
       <dl class="field-note">
         <dt>Price</dt><dd>$88</dd>
-        <dt>Place</dt><dd>Mauna Kea Beach Hotel, Kauna‘oa Bay, Hawai‘i Island</dd>
+        <dt>Place</dt><dd>Mauna Kea Beach Resort, Kauna‘oa Bay, Hawai‘i Island</dd>
       </dl>
       <div class="actions">
         <a class="btn" href="#request-book">Buy the book</a>
