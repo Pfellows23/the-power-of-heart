@@ -658,7 +658,7 @@ def film_poster(title, by, asin):
 
 FILM_SHELF_HTML = f'''<section class="section section-sand" id="film-shelf">
   <div class="wrap stack-lg">
-    <p class="eyebrow" style="text-align:center">Films I return to</p>
+    <p class="eyebrow" style="text-align:center">Films I return to on life, love, and esoteric teachings</p>
     <ul class="shelf shelf-center">
 {chr(10).join(film_poster(*f) for f in FILM_SHELF)}
     </ul>
