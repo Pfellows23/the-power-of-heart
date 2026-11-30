@@ -626,6 +626,38 @@ SHELF_HTML = f'''<section class="section" id="shelf">
   </div>
 </section>'''
 
+
+# Films page poster shelf (2026-11-30). (title, year, Amazon ASIN for poster + link)
+FILM_SHELF = [
+    ("Life Is Beautiful", "La vita è bella, 1997", "B00004VYBJ"),
+    ("The Tiger and the Snow", "La tigre e la neve, 2005", "B000NY1EAS"),
+    ("I Heart Huckabees", "2004", "B0006TPE4C"),
+    ("Aladdin", "1992", "B003ARSYOO"),
+    ("Dances with Wolves", "1990", "B004AOECTC"),
+    ("Field of Dreams", "1989", "B001YV504U"),
+    ("Defending Your Life", "1991", "B0045HCIY0"),
+    ("Joe Versus the Volcano", "1990", "B00005Y71F"),
+    ("The Big Blue", "Le grand bleu, 1988", "B00004TWZF"),
+]
+
+def film_poster(title, by, asin):
+    url = f"https://www.amazon.com/dp/{asin}"
+    return f'''      <li class="shelf-book">
+        <a class="shelf-cover-link" href="{url}" target="_blank" rel="noopener" aria-label="Find {html.escape(title)} on Amazon">{cover_img(title, asin).replace("Cover of", "Poster for")}</a>
+        <p class="shelf-title">{title}</p>
+        <p class="shelf-by">{by}</p>
+        <a class="shelf-buy" href="{url}" target="_blank" rel="noopener">Find the film</a>
+      </li>'''
+
+FILM_SHELF_HTML = f'''<section class="section section-sand" id="film-shelf">
+  <div class="wrap stack-lg">
+    <p class="eyebrow" style="text-align:center">Films I return to</p>
+    <ul class="shelf shelf-3">
+{chr(10).join(film_poster(*f) for f in FILM_SHELF)}
+    </ul>
+  </div>
+</section>'''
+
 def insp_cats(cur=""):
     items = [("Films", "inspirations-films.html"), ("Books", "inspirations-books.html"), ("Quotes", "inspirations-quotes.html")]
     links = '<span aria-hidden="true"></span>'.join(
@@ -664,6 +696,8 @@ insp_films = f'''{insp_hero("Film as <em>a teacher of life</em>", "A great film 
 {more_films()}
   </div>
 </section>
+
+{FILM_SHELF_HTML}
 {CTA}'''
 
 insp_books = f'''{insp_hero("Books", "Writing that has made a difference for me.", "inspirations-books.html")}

@@ -1078,3 +1078,5 @@ html{scroll-behavior:smooth}
 .shelf-cover-link.feature{justify-self:center;height:auto}
 .shelf-cover-link.feature .shelf-cover{max-height:440px}
 @media (max-width:600px){.shelf-cover-link{height:200px}.shelf-cover{max-height:200px}}
+.shelf.shelf-3{grid-template-columns:repeat(3,1fr);max-width:900px;margin-inline:auto}
+@media (max-width:600px){.shelf.shelf-3{grid-template-columns:repeat(2,1fr)}}
