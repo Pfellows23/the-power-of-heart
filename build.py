@@ -637,6 +637,9 @@ FILM_SHELF = [
     ("Defending Your Life", "1991", "B0045HCIY0"),
     ("Joe Versus the Volcano", "1990", "B00005Y71F"),
     ("The Big Blue", "Le grand bleu, 1988", "B00004TWZF"),
+    ("Cocoon", "1985", "B00020HAV0"),
+    ("About Time", "2013", "B00G4P2U94"),
+    ("The Time Traveler's Wife", "2009", "B001HN69C2"),
 ]
 
 def film_poster(title, by, asin):
@@ -651,7 +654,7 @@ def film_poster(title, by, asin):
 FILM_SHELF_HTML = f'''<section class="section section-sand" id="film-shelf">
   <div class="wrap stack-lg">
     <p class="eyebrow" style="text-align:center">Films I return to</p>
-    <ul class="shelf">
+    <ul class="shelf shelf-center">
 {chr(10).join(film_poster(*f) for f in FILM_SHELF)}
     </ul>
   </div>

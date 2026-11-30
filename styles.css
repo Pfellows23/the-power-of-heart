@@ -1080,3 +1080,8 @@ html{scroll-behavior:smooth}
 @media (max-width:600px){.shelf-cover-link{height:200px}.shelf-cover{max-height:200px}}
 .shelf.shelf-3{grid-template-columns:repeat(3,1fr);max-width:900px;margin-inline:auto}
 @media (max-width:600px){.shelf.shelf-3{grid-template-columns:repeat(2,1fr)}}
+/* Films shelf: centered last row (2026-11-30) */
+.shelf.shelf-center{display:flex;flex-wrap:wrap;justify-content:center}
+.shelf.shelf-center>li{flex:0 0 calc((100% - 3*clamp(1.25rem,3vw,2.5rem))/4)}
+@media (max-width:900px){.shelf.shelf-center>li{flex-basis:calc((100% - 2*clamp(1.25rem,3vw,2.5rem))/3)}}
+@media (max-width:600px){.shelf.shelf-center>li{flex-basis:calc((100% - clamp(1.25rem,3vw,2.5rem))/2)}}
