@@ -630,7 +630,7 @@ SHELF_HTML = f'''<section class="section" id="shelf">
 
 # Films page poster shelf (2026-11-30). (title, year, Amazon ASIN for poster + link)
 FILM_SHELF = [
-    ("Life Is Beautiful", "La vita è bella, 1997", "B00004VYBJ"),
+    ("La Vita è Bella", "Life Is Beautiful, 1997", "B00004VYBJ", "B000VR0ZXO"),  # poster from the Italian edition
     ("The Tiger and the Snow", "La tigre e la neve, 2005", "B000NY1EAS"),
     ("I Heart Huckabees", "2004", "B0006TPE4C"),
     ("Dances with Wolves", "1990", "B004AOECTC"),
@@ -652,10 +652,10 @@ FILM_SHELF = [
     ("The Big Blue", "Le grand bleu, 1988", "B00138Z3MI"),
 ]
 
-def film_poster(title, by, asin):
+def film_poster(title, by, asin, poster_asin=None):
     url = f"https://www.amazon.com/dp/{asin}"
     return f'''      <li class="shelf-book">
-        <a class="shelf-cover-link" href="{url}" target="_blank" rel="noopener" aria-label="Find {html.escape(title)} on Amazon">{cover_img(title, asin).replace("Cover of", "Poster for")}</a>
+        <a class="shelf-cover-link" href="{url}" target="_blank" rel="noopener" aria-label="Find {html.escape(title)} on Amazon">{cover_img(title, poster_asin or asin).replace("Cover of", "Poster for")}</a>
         <p class="shelf-title">{title}</p>
         <p class="shelf-by">{by}</p>
         <a class="shelf-buy" href="{url}" target="_blank" rel="noopener">Find the film</a>
