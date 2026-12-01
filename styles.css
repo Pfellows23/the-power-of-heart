@@ -1085,3 +1085,4 @@ html{scroll-behavior:smooth}
 .shelf.shelf-center>li{flex:0 0 calc((100% - 3*clamp(1.25rem,3vw,2.5rem))/4)}
 @media (max-width:900px){.shelf.shelf-center>li{flex-basis:calc((100% - 2*clamp(1.25rem,3vw,2.5rem))/3)}}
 @media (max-width:600px){.shelf.shelf-center>li{flex-basis:calc((100% - clamp(1.25rem,3vw,2.5rem))/2)}}
+.shelf-intro{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.3rem;line-height:1.5;text-align:center;max-width:38rem;margin:-.5rem auto 0}

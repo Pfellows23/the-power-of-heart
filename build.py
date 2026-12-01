@@ -648,6 +648,7 @@ FILM_SHELF = [
     ("The Cove", "2009", "B007VB8V2A"),
     ("Racing Extinction", "2015", "B019EUZ6O6"),
     ("The Lake House", "2006", "B000HEWHAU"),
+    ("The Surfer", "2024", "B0FBBL6T7P"),
     # New suggestions go here, after Joe Versus the Volcano and before The Big Blue (Pamela, 2026-11-30)
     ("The Big Blue", "Le grand bleu, 1988", "B00138Z3MI"),
 ]
@@ -664,6 +665,7 @@ def film_poster(title, by, asin, poster_asin=None):
 FILM_SHELF_HTML = f'''<section class="section section-sand" id="film-shelf">
   <div class="wrap stack-lg">
     <p class="eyebrow" style="text-align:center">Films I return to on life, love, and esoteric teachings</p>
+    <p class="shelf-intro">Film has always been one of my teachers, and I often weave these stories into my coaching as mirrors for what we&rsquo;re learning. Here are a few that have shaped me.</p>
     <ul class="shelf shelf-center">
 {chr(10).join(film_poster(*f) for f in FILM_SHELF)}
     </ul>
