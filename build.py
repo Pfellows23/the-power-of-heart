@@ -700,7 +700,7 @@ inspirations = f'''<section class="page-hero">
 {HENDRY}
 {CTA}'''
 
-insp_films = f'''{insp_hero("Film as <em>a teacher of life</em>", "A great film can show us ourselves in two hours: what we love, what we fear, and what we are capable of. Storytelling is one of the oldest ways the heart has learned, and it is an art worth preserving. These are scenes I return to.", "inspirations-films.html")}
+insp_films = f'''{insp_hero("Film as <em>a teacher of life</em>", "Some films stay with us long after they end. In a few short hours, they show us what we love, what we fear, and who we are capable of becoming. Storytelling is one of the oldest ways the heart learns, and that&rsquo;s an art worth keeping alive. These are the films I return to.", "inspirations-films.html")}
 
 <section class="section" id="film">
   <div class="wrap stack-lg">
