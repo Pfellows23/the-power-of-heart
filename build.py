@@ -39,7 +39,7 @@ def stripe(key): return f"https://buy.stripe.com/REPLACE_{key}"
 def header(slug):
     def li(label, href):
         if isinstance(href, list):
-            cur = any(h == slug for _, h in href)
+            cur = any(h == slug for _, h in href) or (slug == "look-inside.html" and any(h == "books.html" for _, h in href))
             subs = "".join(f'<li><a href="{h}"{" aria-current=\"page\"" if h == slug else ""}>{l}</a></li>' for l, h in href)
             return (f'      <li class="has-sub"><details><summary{" class=\"current\"" if cur else ""}>{label}</summary>'
                     f'<ul class="sub">{subs}</ul></details></li>')
@@ -375,6 +375,7 @@ books = f'''<section class="page-hero">
       </dl>
       <div class="actions">
         <a class="btn" href="#request-book">Buy the book</a>
+        <a class="btn btn-ghost" href="look-inside.html">Look inside the book</a>
       </div>
     </div>
   </div>
@@ -390,17 +391,6 @@ books = f'''<section class="page-hero">
       <figure class="quote"><blockquote>“Tell Brad I like it!”</blockquote><figcaption>Vicky Kometani<span>PR consultant, Mauna Kea Resort</span></figcaption></figure>
       <figure class="quote"><blockquote>“Hearts of Mauna Kea is a wonderful manuscript with some very enlightening messages for us all.”</blockquote><figcaption>Bradley D. Doell<span>Director of Sales &amp; Marketing, Mauna Kea Beach Resort</span></figcaption></figure>
     </div>
-  </div>
-</section>
-
-<section class="section section-sand" id="turn-the-pages">
-  <div class="wrap cta">
-    <div>
-      <p class="eyebrow">Inside The Hearts of Mauna Kea</p>
-      <h2>Turn the pages</h2>
-      <p>Step through the book one spread at a time. The preview is password protected.</p>
-    </div>
-    <a class="btn" href="book-preview.html">Look inside the book</a>
   </div>
 </section>
 
@@ -427,12 +417,6 @@ books = f'''<section class="page-hero">
   </div>
 </section>
 {MKB}
-<section class="section section-sand">
-  <a class="wrap inside-photo" href="book-preview.html" aria-label="Look inside The Hearts of Mauna Kea">
-      <img class="inside-framed" src="images/stone-buddha.jpg" alt="A stone Buddha resting beneath a tree in Hawaiian sunlight" width="1013" height="758" loading="lazy" decoding="async">
-    
-  </a>
-</section>
 {wave("wave-flip")}
 {CTA}'''
 
@@ -815,6 +799,22 @@ REQUEST_MODAL = request_modal("request-book", "The Hearts of Mauna Kea",
 REQUEST_MODAL_HENDRYS = request_modal("request-hendrys", "Hearts of Hendry's",
     "This book is still being created. Request your copy and I will follow up personally as soon as it is ready.")
 
+look_inside = f'''<section class="page-hero">
+  <div class="wrap stack measure">
+    <p class="eyebrow">Inside The Hearts of Mauna Kea</p>
+    <h1>Turn the pages</h1>
+    <p class="lede">Step through the book one spread at a time. The preview is password protected.</p>
+    <div class="actions"><a class="btn" href="book-preview.html">Look inside the book</a></div>
+  </div>
+</section>
+
+<section class="section section-sand">
+  <a class="wrap inside-photo" href="book-preview.html" aria-label="Look inside The Hearts of Mauna Kea">
+    <img class="inside-framed" src="images/stone-buddha.jpg" alt="A stone Buddha resting beneath a tree in Hawaiian sunlight" width="1013" height="758" decoding="async">
+  </a>
+</section>
+{CTA}'''
+
 pages = [
     ("index.html", "The Power of Heart | Alignment Coaching & Spiritual Teaching",
      "Alignment coaching and spiritual teaching rooted in ancient lineages of yoga, meditation, and Buddhism. Home of The Hearts of Mauna Kea book.", home, ORG),
@@ -824,6 +824,8 @@ pages = [
      "Alignment coaching sessions and a three-month coaching program rooted in ancient lineages. Book a complimentary discovery call.", services, services_schema),
     ("books.html", "The Hearts of… Books | The Power of Heart",
      "The Hearts of Mauna Kea and Hearts of Hendry's pair photographs and sentiments from special places, with heart-shaped rocks that carry a depth of heartfulness and meaning. Order your copy.", books, book_schema),
+    ("look-inside.html", "Look Inside The Hearts of Mauna Kea | The Power of Heart",
+     "Turn the pages of The Hearts of Mauna Kea, one spread at a time. The preview is password protected.", look_inside, None),
     ("productions.html", "Productions: Vincent & Meisner in Santa Barbara | The Power of Heart",
      "Two acclaimed one-man plays performed by Jim Jarrett, Vincent by Leonard Nimoy and Meisner, coming to Santa Barbara as benefit engagements.", productions, None),
     ("inspirations.html", "Inspirations: Heart Rocks & Wisdom Teachings | The Power of Heart",
