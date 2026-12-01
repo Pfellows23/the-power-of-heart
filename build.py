@@ -129,7 +129,7 @@ CTA = f'''{FOAM}
   <div class="wrap cta">
     <div>
       <p class="eyebrow">Start here</p>
-      <h2>Book a free discovery call</h2>
+      <h2>Book a complimentary discovery call</h2>
       <p>A relaxed conversation about where you are, where you want to go, and whether working together feels right.</p>
     </div>
     <a class="btn" href="{BOOKING}" target="_blank" rel="noopener">Choose a time</a>
@@ -341,7 +341,7 @@ services = f'''<section class="page-hero">
       <p>Specialized coaching begins there. Together we listen for what truly resonates, and empower what drives the mind, so your choices, your work, and your relationships line up with who you really are.</p>
     </div>
     <div class="products">
-{product("Discovery Call", "30 minutes · Zoom or phone", "Free", "A first conversation to see if we are a good fit.", "", "Book", href=BOOKING)}
+{product("Discovery Call", "30 minutes · Zoom or phone", "Complimentary", "A first conversation to see if we are a good fit.", "", "Book", href=BOOKING)}
 {product("Single Coaching Session", "45 minutes", "$108", "One session, one commitment: to meet you where you are, bring what you know into alignment with how you live, and leave with a clear path forward.", "", "Book", href=BOOKING)}
 {product("Three-Month Coaching", "6 sessions · every other week", "$444", "The work I recommend. Insight can arrive in a single session, but lasting change takes root over time. Across three months we set a clear intention, carry it into your daily life, and return to it every two weeks to refine what you are learning, until alignment is no longer something you visit but the way you live.", "", "Book", href=BOOKING)}
     </div>
@@ -474,7 +474,7 @@ contact = f'''<section class="page-hero" id="book">
     <div class="stack">
       <p class="eyebrow">Contact</p>
       <h1>Let's talk</h1>
-      <p class="lede">Book a free 30-minute discovery call by phone or video. No preparation needed, just come as you are.</p>
+      <p class="lede">Book a complimentary 30-minute discovery call by phone or video. No preparation needed, just come as you are.</p>
       <ul class="checklist">
         <li>Share where you are and what feels out of alignment</li>
         <li>Talk about what you want to create next</li>
@@ -495,7 +495,7 @@ contact = f'''<section class="page-hero" id="book">
   <div class="wrap stack-lg">
     <div class="stack measure"><p class="eyebrow">Questions</p><h2>Before you book</h2></div>
     <div class="offers">
-      <div class="offer"><h3>Is the call really free?</h3><p>Yes. It is a chance for us both to see if working together feels right.</p></div>
+      <div class="offer"><h3>Is there a cost for the call?</h3><p>No, the call is complimentary. It is a chance for us both to see if working together feels right.</p></div>
       <div class="offer"><h3>Where does it happen?</h3><p>[Zoom, phone, or in person.]</p></div>
       <div class="offer"><h3>How do I pay for sessions?</h3><p>Each service has a secure Stripe checkout link on the <a href="services.html">Services</a> page.</p></div>
       <div class="offer"><h3>What happens after?</h3><p>If we decide to work together, I will send details on next steps.</p></div>
@@ -816,7 +816,7 @@ pages = [
     ("about.html", "About Pamela | The Power of Heart",
      "Meet Pamela: alignment coach drawing on leadership training, Women's Energetics, 1,000+ hours of yoga certification, and the Meisner Technique.", about, None),
     ("services.html", "Coaching & Spiritual Teaching Services | The Power of Heart",
-     "Alignment coaching sessions and a three-month coaching program rooted in ancient lineages. Book a free discovery call.", services, services_schema),
+     "Alignment coaching sessions and a three-month coaching program rooted in ancient lineages. Book a complimentary discovery call.", services, services_schema),
     ("books.html", "The Hearts of… Books | The Power of Heart",
      "The Hearts of Mauna Kea and Hearts of Hendry's pair photographs and sentiments from special places, with heart-shaped rocks that carry a depth of heartfulness and meaning. Order your copy.", books, book_schema),
     ("productions.html", "Productions: Vincent & Meisner in Santa Barbara | The Power of Heart",
@@ -829,8 +829,8 @@ pages = [
      "Books that have made a difference, including The Untethered Soul by Michael A. Singer.", insp_books, None),
     ("inspirations-quotes.html", "Quotes | Inspirations | The Power of Heart",
      "Quotes and words to carry with you, gathered by Pamela.", insp_quotes, None),
-    ("contact.html", "Book a Free Discovery Call | The Power of Heart",
-     "Book a free 30-minute discovery call for heart-focused coaching, or get in touch with The Power of Heart.", contact, None),
+    ("contact.html", "Book a Complimentary Discovery Call | The Power of Heart",
+     "Book a complimentary 30-minute discovery call for heart-focused coaching, or get in touch with The Power of Heart.", contact, None),
 ]
 
 for f in ["request-book.html", "coaching.html", "creative.html", "book-a-call.html", "site.js", "projects.html"]:
