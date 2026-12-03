@@ -590,6 +590,7 @@ SHELF = [
     ("Snowboarding to Nirvana", "Frederick Lenz", "0312181795"),
     ("Chakra Empowerment for Women", "Lisa Erickson, Women's Energetics", "0738761400"),
     ("Gift from the Sea", "Anne Morrow Lindbergh", "0679732411"),
+    ("Eight Steps to Happiness", "Geshe Kelsang Gyatso", "0948006625"),
 ]
 
 def cover_img(title, i10, cls="shelf-cover"):
