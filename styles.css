@@ -866,7 +866,7 @@ main:has(#hearts-of-hendrys, #in-the-works) .band { height: clamp(180px, 26vw, 3
 }
 
 /* Inspirations: smaller featured film so the low-resolution Benigni clip looks sharper (2026-11-24) */
-.film-feature { max-width: 44rem; }
+.film-feature { max-width: 34rem; }
 
 /* About: what this work does (2026-11-27) */
 .impact { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: clamp(1.25rem, 3vw, 2rem) clamp(2rem, 5vw, 4rem); }
