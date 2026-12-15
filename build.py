@@ -497,7 +497,7 @@ def rock(cls, place, note):
         <figcaption><p>{note}</p></figcaption>
       </figure>'''
 
-# Film clips on the Inspirations page. Paste a YouTube link in place of "" to show the video.
+# Film clips. The first one is featured on the main Inspirations page (moved there 2026-12-15). Paste a YouTube link in place of "" to show the video.
 FILMS = [
     ("Roberto Benigni shares the perfect message: Love each other (Amarsi)", "", "https://youtu.be/EatwzkvOWf4"),
     ("[Film title and scene]", "[A line or two on what this scene teaches.]", ""),
@@ -687,17 +687,18 @@ inspirations = f'''<section class="page-hero">
   </div>
 </section>
 
+<section class="section" id="film">
+  <div class="wrap stack-lg">
+{film(*FILMS[0], feature=True)}
+  </div>
+</section>
+
 {HENDRY}
 {CTA}'''
 
 insp_films = f'''{insp_hero("Film as <em>a teacher of life</em>", "Some films stay with us long after they end. In a few short hours, they show us what we love, what we fear, and who we are capable of becoming. Storytelling is one of the oldest ways the heart learns, and that&rsquo;s an art worth keeping alive. These are the films I return to.", "inspirations-films.html")}
 
-<section class="section" id="film">
-  <div class="wrap stack-lg">
-{film(*FILMS[0], feature=True)}
-{more_films()}
-  </div>
-</section>
+{('<section class="section" id="film">' + chr(10) + '  <div class="wrap stack-lg">' + chr(10) + more_films() + chr(10) + '  </div>' + chr(10) + '</section>') if more_films() else ''}
 
 {FILM_SHELF_HTML}
 {CTA}'''
