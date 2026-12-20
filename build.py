@@ -625,7 +625,6 @@ FILM_SHELF = [
     ("Field of Dreams", "1989", "B001YV504U"),
     ("Defending Your Life", "1991", "B0045HCIY0"),
     ("Joe Versus the Volcano", "1990", "B00005Y71F"),
-    ("Wind", "1992", "B000085EFG"),
     ("Cocoon", "1985", "B00020HAV0"),
     ("About Time", "2013", "B00G4P2U94"),
     ("The Time Traveler's Wife", "2009", "B001HN69C2"),
@@ -638,6 +637,7 @@ FILM_SHELF = [
     ("Racing Extinction", "2015", "B019EUZ6O6"),
     ("The Lake House", "2006", "B000HEWHAU"),
     ("The Surfer", "2024", "B0FBBL6T7P"),
+    ("Wind", "1992", "B000085EFG"),
     # New suggestions go here, after Joe Versus the Volcano and before The Big Blue (Pamela, 2026-11-30)
     ("The Big Blue", "Le grand bleu, 1988", "B00138Z3MI"),
 ]
