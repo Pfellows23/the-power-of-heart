@@ -591,6 +591,7 @@ SHELF = [
     ("Chakra Empowerment for Women", "Lisa Erickson, Women's Energetics", "0738761400"),
     ("Gift from the Sea", "Anne Morrow Lindbergh", "0679732411"),
     ("Eight Steps to Happiness", "Geshe Kelsang Gyatso", "0948006625"),
+    ("Wisdom Untethered", "Michael A. Singer", "B0FZGXCK5L"),
 ]
 
 def cover_img(title, i10, cls="shelf-cover"):
@@ -661,7 +662,7 @@ FILM_SHELF_HTML = f'''<section class="section section-sand" id="film-shelf">
 </section>'''
 
 def insp_cats(cur=""):
-    items = [("Films", "inspirations-films.html"), ("Books", "inspirations-books.html"), ("Quotes", "inspirations-quotes.html")]
+    items = [("Films", "inspirations-films.html"), ("Books", "inspirations-books.html"), ("Music", "inspirations-music.html"), ("Quotes", "inspirations-quotes.html")]
     links = '<span aria-hidden="true"></span>'.join(
         f'<a href="{h}"{" aria-current=\"page\"" if h == cur else ""}>{l}</a>' for l, h in items)
     return f'''    <nav class="insp-cats" aria-label="Inspiration categories">
@@ -725,6 +726,9 @@ insp_quotes = f'''{insp_hero("Quotes", "Words to carry with you. This page is be
 {'' if True else WISDOM}
 
 {'' if True else ROCKS_AND_REFLECTIONS}
+{CTA}'''
+
+insp_music = f'''{insp_hero("Music", "Songs and sounds that move the heart. This page is being gathered now.", "inspirations-music.html")}
 {CTA}'''
 
 # Private book area: a page-turning reader. The page list lives in server/book-pages.json
@@ -836,6 +840,8 @@ pages = [
      "Films that move us, teach us and speak to us: scenes Pamela returns to.", insp_films, None),
     ("inspirations-books.html", "Books | Inspirations | The Power of Heart",
      "Books that have made a difference, including The Untethered Soul by Michael A. Singer.", insp_books, None),
+    ("inspirations-music.html", "Music | Inspirations | The Power of Heart",
+     "Music that moves us and speaks to the heart, gathered by Pamela.", insp_music, None),
     ("inspirations-quotes.html", "Quotes | Inspirations | The Power of Heart",
      "Quotes and words to carry with you, gathered by Pamela.", insp_quotes, None),
     ("contact.html", "Book a Complimentary Discovery Call | The Power of Heart",
