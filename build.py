@@ -165,7 +165,7 @@ home = f'''<section class="hero hero-photo" style="--photo: url('images/ocean-sp
       <p class="eyebrow">Why the heart</p>
       <h2>The oldest intelligence <em>we have</em></h2>
       <p class="lede">The great wisdom traditions have always pointed to the heart as the seat of knowing. Few of us were ever taught to listen.</p>
-      <p>The heart is where intuition, courage, and truth meet. The mind can analyze a life, but the heart knows whether it is yours. The old teachings call this your Dharma: your path of purpose, the journey your soul came here to make.</p>
+      <p>The heart is where intuition, courage, and truth meet. The mind can analyze a life, but the heart knows whether it is yours. The old teachings call this Dharma, your path of purpose. Like the hero&rsquo;s journey, each of us is here to fulfill something that lies deep in the heart.</p>
       <p>Mindfulness taught us to quiet the mind. Heartfulness is the next step, and in a louder, faster world it has never mattered more.</p>
     </div>
   </div>
